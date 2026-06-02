@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shuto Takashita – Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #111118;
+            color: #e0e0e8;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a { color: #00BCD4; text-decoration: none; transition: color 0.2s ease; }
+        a:hover { color: #4dd0e1; }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .hero-name {
+            font-family: 'Big Shoulders Display', Arial, sans-serif;
+            font-size: clamp(3rem, 10vw, 9rem);
+            color: #ffffff;
+            letter-spacing: 0.02em;
+            line-height: 1;
+        }
+        .hero-sub {
+            margin-top: 20px;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: #7070a0;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .hero-scroll {
+            margin-top: 60px;
+            font-size: 0.85rem;
+            color: #444466;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(8px); }
+        }
+
+        /* ── Project section ── */
+        .project {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 3vw;
+            gap: 3vw;
+            border-top: 1px solid #1e1e2e;
+        }
+
+        .project-image {
+            flex: 0 0 58%;
+            max-width: 58%;
+        }
+
+        .project-text {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 0.9rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #00BCD4;
+            border: 1px solid #00BCD4;
+            padding: 5px 16px;
+            border-radius: 4px;
+            margin-bottom: 22px;
+        }
+        .project-title {
+            font-family: 'Big Shoulders Display', Arial, sans-serif;
+            font-size: clamp(2.6rem, 5vw, 5rem);
+            color: #ffffff;
+            letter-spacing: 0.02em;
+            line-height: 1.0;
+            margin-bottom: 24px;
+        }
+        .project-desc {
+            font-size: clamp(1rem, 1.3vw, 1.25rem);
+            color: #a0a0c0;
+            margin-bottom: 40px;
+        }
+        .project-link {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .project-link::after { content: ' →'; }
+
+        .award {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #f5c842;
+            background: rgba(245, 200, 66, 0.1);
+            border: 1px solid rgba(245, 200, 66, 0.35);
+            border-radius: 4px;
+            padding: 4px 12px;
+            margin-bottom: 20px;
+        }
+        .award::before { content: '🏆'; font-size: 0.9rem; }
+
+        /* ── Swiper ── */
+        .swiper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #0a0a14;
+            user-select: none;
+        }
+        .swiper-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .swiper-slide {
+            flex: 0 0 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .swiper-slide iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .swiper-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(17, 17, 24, 0.65);
+            border: none;
+            color: #e0e0e8;
+            font-size: 2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s ease;
+            line-height: 1;
+        }
+        .swiper-btn:hover { background: rgba(0, 188, 212, 0.35); }
+        .swiper-prev { left: 8px; }
+        .swiper-next { right: 8px; }
+        .swiper-counter {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 0.72rem;
+            color: rgba(224, 224, 232, 0.55);
+            background: rgba(17, 17, 24, 0.6);
+            padding: 2px 8px;
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        /* ── Slide-in animation ── */
+        .slide-from-left,
+        .slide-from-right {
+            opacity: 0;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .slide-from-left  { transform: translateX(-70px); }
+        .slide-from-right { transform: translateX(70px); }
+
+        .visible .slide-from-left,
+        .visible .slide-from-right {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .visible .slide-from-right { transition-delay: 0.12s; }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .project {
+                flex-direction: column;
+                padding: 60px 24px;
+                gap: 32px;
+                min-height: auto;
+            }
+            .project-image,
+            .project-text {
+                max-width: 100%;
+                flex: none;
+                width: 100%;
+            }
+            .project.reverse { flex-direction: column; }
+            .slide-from-left  { transform: translateX(-40px); }
+            .slide-from-right { transform: translateX(40px); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-name">Shuto Takashita</div>
+        <div class="hero-sub">Non-Humanoid Avatar &nbsp;·&nbsp; HCI &nbsp;·&nbsp; Human Augmentation</div>
+        <div class="hero-scroll">↓ scroll</div>
+    </section>
+
+    <!-- 1. Escape From Human -->
+    <section class="project visible-trigger">
+        <div class="project-image slide-from-left">
+            <div class="swiper">
+                <div class="swiper-track">
+                    <div class="swiper-slide"><img src="../work/escape-from-human/avatars2.png" alt="Escape From Human"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide1.png"   alt="Slide 1"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide2.png"   alt="Slide 2"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide3.png"   alt="Slide 3"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide4.png"   alt="Slide 4"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide5.png"   alt="Slide 5"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide6.png"   alt="Slide 6"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide7.png"   alt="Slide 7"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide8.png"   alt="Slide 8"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide9.png"   alt="Slide 9"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide10.png"  alt="Slide 10"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide11.png"  alt="Slide 11"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide12.png"  alt="Slide 12"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide13.png"  alt="Slide 13"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide14.png"  alt="Slide 14"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide15.png"  alt="Slide 15"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide16.png"  alt="Slide 16"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide17.png"  alt="Slide 17"></div>
+                    <div class="swiper-slide"><img src="../work/escape-from-human/slide18.png"  alt="Slide 18"></div>
+                </div>
+                <button class="swiper-btn swiper-prev">&#8249;</button>
+                <button class="swiper-btn swiper-next">&#8250;</button>
+                <div class="swiper-counter">1 / 19</div>
+            </div>
+        </div>
+        <div class="project-text slide-from-right">
+            <span class="project-tag">ACM CHI 2026</span>
+            <div class="project-title">Escape From Human</div>
+            <span class="award">日本VR学会 学術奨励賞</span>
+            <p class="project-desc">
+                ソーシャルVRプラットフォームで「非ヒト型」アバターを使って自己表現を実践するユーザーへのインタビュー調査。
+                非ヒト型の身体を選ぶ動機、社会的インタラクションや身体認知への影響、そしてその過程で生まれる独自の文化とデザイン戦略を明らかにする。
+            </p>
+            <a class="project-link" href="../work/escape-from-human/">プロジェクトを見る</a>
+        </div>
+    </section>
+
+    <!-- 2. Imaginary Joint -->
+    <section class="project reverse visible-trigger">
+        <div class="project-text slide-from-left">
+            <span class="project-tag">ACM UIST 2025</span>
+            <div class="project-title">Imaginary Joint</div>
+            <p class="project-desc">
+                尻尾や翼などVRでの身体拡張に対して固有感覚フィードバックを与えるウェアラブルデバイス。
+                拡張部位が接続する身体表面付近の皮膚伸長により、拡張部位の位置・力感を視覚に頼らず知覚できる。
+                実験では振動触覚条件より高い識別精度と身体所有感、「尻尾らしさ」が確認された。
+            </p>
+            <a class="project-link" href="../work/imaginary-joint/">プロジェクトを見る</a>
+        </div>
+        <div class="project-image slide-from-right">
+            <div class="swiper">
+                <div class="swiper-track">
+                    <div class="swiper-slide"><img src="../work/imaginary-joint/ImaginaryJoint.png" alt="Imaginary Joint"></div>
+                    <div class="swiper-slide"><iframe data-src="https://www.youtube.com/embed/h0AyJ2qDiG4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                    <div class="swiper-slide"><img src="../work/imaginary-joint/sunpou.png"             alt="Dimensions"></div>
+                    <div class="swiper-slide"><img src="../work/imaginary-joint/Applicaitions.jpg"     alt="Applications"></div>
+                    <div class="swiper-slide"><img src="../work/imaginary-joint/confusionmatrix_all.png" alt="Confusion Matrix"></div>
+                    <div class="swiper-slide"><img src="../work/imaginary-joint/questionnaire.png"     alt="Questionnaire"></div>
+                </div>
+                <button class="swiper-btn swiper-prev">&#8249;</button>
+                <button class="swiper-btn swiper-next">&#8250;</button>
+                <div class="swiper-counter">1 / 6</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Embodied Tentacle -->
+    <section class="project visible-trigger">
+        <div class="project-image slide-from-left">
+            <div class="swiper">
+                <div class="swiper-track">
+                    <div class="swiper-slide"><img src="../work/embodied-tentacle/image1.png"  alt="Embodied Tentacle"></div>
+                    <div class="swiper-slide"><iframe data-src="https://www.youtube.com/embed/MnhPgCNFY8k" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                    <div class="swiper-slide"><img src="../work/embodied-tentacle/image2a.png" alt="Image 2"></div>
+                    <div class="swiper-slide"><img src="../work/embodied-tentacle/image3.png"  alt="Image 3"></div>
+                    <div class="swiper-slide"><img src="../work/embodied-tentacle/image4.png"  alt="Image 4"></div>
+                    <div class="swiper-slide"><img src="../work/embodied-tentacle/image5a.png" alt="Image 5"></div>
+                </div>
+                <button class="swiper-btn swiper-prev">&#8249;</button>
+                <button class="swiper-btn swiper-next">&#8250;</button>
+                <div class="swiper-counter">1 / 6</div>
+            </div>
+        </div>
+        <div class="project-text slide-from-right">
+            <span class="project-tag">ACM CHI 2024</span>
+            <div class="project-title">Embodied Tentacle</div>
+            <p class="project-desc">
+                タコ腕のような12関節の仮想アームを用いた、非ヒト型身体部位へのマッピング設計に関する研究。
+                「視覚・形態的類似性」「ユーザーの運動学的適性」「日常動作との対応」という
+                3つの重要因子を特定し、非ヒト型身体操作のマッピング設計指針を提案する。
+            </p>
+            <a class="project-link" href="../work/embodied-tentacle/">プロジェクトを見る</a>
+        </div>
+    </section>
+
+    <!-- 4. Mechanical Brain Hacking -->
+    <section class="project reverse visible-trigger">
+        <div class="project-text slide-from-left">
+            <span class="project-tag">SIGGRAPH 2023</span>
+            <div class="project-title">Mechanical Brain Hacking</div>
+            <span class="award">XRクリエイティブアワード 2024 大賞（107作品中1位）</span>
+            <p class="project-desc">
+                損傷したロボットアバターを装用し、自らの脳回路を外科的に修復しながら身体の制御を取り戻していくVRサイバネティクス体験。
+                ユーザーは、触覚フィードバックや電気刺激を伴う身体の再構築を通し、
+                自ら編集可能な身体を持つ存在としての自己を体感する。
+            </p>
+            <a class="project-link" href="../work/mechanical-brain-hacking/">プロジェクトを見る</a>
+        </div>
+        <div class="project-image slide-from-right">
+            <div class="swiper">
+                <div class="swiper-track">
+                    <div class="swiper-slide"><img src="../work/mechanical-brain-hacking/image1.png" alt="Mechanical Brain Hacking"></div>
+                    <div class="swiper-slide"><iframe data-src="https://www.youtube.com/embed/bPYJdNO5R0M" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                    <div class="swiper-slide"><img src="../work/mechanical-brain-hacking/image2.png" alt="Image 2"></div>
+                    <div class="swiper-slide"><img src="../work/mechanical-brain-hacking/image3.png" alt="Image 3"></div>
+                    <div class="swiper-slide"><img src="../work/mechanical-brain-hacking/image4.png" alt="Image 4"></div>
+                    <div class="swiper-slide"><img src="../work/mechanical-brain-hacking/image5.png" alt="Image 5"></div>
+                </div>
+                <button class="swiper-btn swiper-prev">&#8249;</button>
+                <button class="swiper-btn swiper-next">&#8250;</button>
+                <div class="swiper-counter">1 / 6</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* ── Swiper ── */
+        document.querySelectorAll('.swiper').forEach(function(swiper) {
+            var track   = swiper.querySelector('.swiper-track');
+            var slides  = swiper.querySelectorAll('.swiper-slide');
+            var counter = swiper.querySelector('.swiper-counter');
+            var total   = slides.length;
+            var current = 0;
+            var startX  = 0;
+            var dragging = false;
+
+            function goTo(idx) {
+                var leaving = slides[current];
+                var iframe  = leaving.querySelector('iframe');
+                if (iframe) iframe.src = '';
+
+                current = (idx + total) % total;
+
+                var entering = slides[current];
+                var nextIframe = entering.querySelector('iframe');
+                if (nextIframe && nextIframe.dataset.src) {
+                    nextIframe.src = nextIframe.dataset.src;
+                }
+
+                track.style.transform = 'translateX(-' + (current * 100) + '%)';
+                counter.textContent   = (current + 1) + ' / ' + total;
+            }
+
+            swiper.querySelector('.swiper-prev').addEventListener('click', function(e) {
+                e.stopPropagation();
+                goTo(current - 1);
+            });
+            swiper.querySelector('.swiper-next').addEventListener('click', function(e) {
+                e.stopPropagation();
+                goTo(current + 1);
+            });
+
+            /* touch swipe */
+            track.addEventListener('touchstart', function(e) {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+            track.addEventListener('touchend', function(e) {
+                var diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 40) goTo(current + (diff > 0 ? 1 : -1));
+            });
+
+            /* mouse drag */
+            track.addEventListener('mousedown', function(e) {
+                startX   = e.clientX;
+                dragging = true;
+            });
+            window.addEventListener('mouseup', function(e) {
+                if (!dragging) return;
+                dragging = false;
+                var diff = startX - e.clientX;
+                if (Math.abs(diff) > 40) goTo(current + (diff > 0 ? 1 : -1));
+            });
+        });
+
+        /* ── Scroll-triggered slide-in ── */
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.visible-trigger').forEach(function(el) {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
