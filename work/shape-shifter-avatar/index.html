@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <title>Shape-Shifter Avatar</title>
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #111118;
+            color: #e0e0e8;
+            padding: 50px;
+            margin: 0;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .logo {
+            display: block;
+            text-align: left;
+            margin-bottom: -50px;
+        }
+
+        .logo img {
+            width: 50px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .abstract-container {
+            width: 70%;
+        }
+
+        .video-container {
+            position: relative;
+            width: 70%;
+            padding-bottom: 33.75%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .abstract-container p {
+            font-size: 20px;
+            color: #c8c8d4;
+        }
+
+        header {
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            width: 70%;
+            margin-left: 15%;
+            color: #ffffff;
+            letter-spacing: 0.02em;
+        }
+
+        a {
+            color: #c8c8d4;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #00BCD4;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            width: 60%;
+            margin-top: 30px;
+        }
+
+        .gallery img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(11, 11, 18, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #999;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            h1 {
+                width: 96%;
+                margin-left: 2%;
+            }
+
+            .logo {
+                margin-bottom: 0px;
+            }
+
+            .video-container {
+                position: relative;
+                width: 96%;
+                padding-bottom: 54%;
+                /* 16:9アスペクト比 */
+                height: auto;
+                overflow: hidden;
+            }
+
+            .abstract-container {
+                width: 96%;
+            }
+
+            .abstract-container p {
+                font-size: 14px;
+            }
+
+            .gallery {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+                width: 100%;
+                margin-top: 30px;
+            }
+
+            .gallery img {
+                width: 150px;
+                height: 150px;
+                object-fit: cover;
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="logo">
+        <a href="http://shike-xr.com">
+            <img src="logo_white.png" alt="Shike XR Logo">
+        </a>
+    </div>
+    <header>
+        <h1>
+            <a href="https://ieeexplore.ieee.org/abstract/document/11764906" target="_blank">
+                Shape-Shifter Avatar: How to Embody a Constantly Changing Virtual Body?
+            </a>
+        </h1>
+        <p style="text-align: center; margin-top: 10px; font-size: 18px;">
+            <a href="https://ieeexplore.ieee.org/abstract/document/11764906" target="_blank" style="text-decoration: underline;">ISMAR 2026 Paper</a>
+        </p>
+    </header>
+    <div class="container">
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/TlDCvsCboAs"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="abstract-container">
+            <h2>Abstract</h2>
+            <p>
+                While virtual reality allows users to embody diverse non-human avatars, continuous body transformation such as growing new limbs or reshaping the body remains largely unexplored. We present a shape-shifter avatar based on metaball-based implicit surfaces and examine how control mapping design and prior character knowledge influence sense of embodiment (SoE), usability, VR sickness, preference, and plausibility.
+            </p>
+            <p>
+                In a study with 24 participants, we compared three control mappings, Button, Task-Oriented, and Full-Control, across two tasks: extending a tentacle to reach objects and changing body height to search for keys. Prior knowledge was manipulated between participants using videos in which the character either transformed its body or remained in its default form.
+            </p>
+            <p>
+                The Full-Control condition achieved the highest ratings for SoE, plausibility, and preference. Prior knowledge increased plausibility ratings related to the avatar’s appearance and fit within the virtual environment, but did not affect ratings of avatar behavior, control correspondence, or SoE. Based on these findings, we discuss interaction design considerations for shape-shifter avatars.
+            </p>
+            <p style="font-size: 16px;">
+                Shuto Takashita, Ferran Argelaguet, Anatole Lécuyer, Masahiko Inami. IEEE ISMAR 2026.
+            </p>
+        </div>
+
+        <div class="gallery">
+            <img src="teaser.png" alt="Teaser" onclick="openModal(this.src)">
+            <img src="multiarm.png" alt="Multiple tentacles" onclick="openModal(this.src)">
+            <img src="Interactions2.png" alt="Interactions in the two tasks" onclick="openModal(this.src)">
+            <img src="avatarConfigration.png" alt="Avatar configuration" onclick="openModal(this.src)">
+            <img src="TaskScene.png" alt="Task scene" onclick="openModal(this.src)">
+            <img src="results.png" alt="Questionnaire results" onclick="openModal(this.src)">
+            <img src="preference.png" alt="Preference" onclick="openModal(this.src)">
+            <img src="taskperformance.png" alt="Task performance" onclick="openModal(this.src)">
+        </div>
+    </div>
+
+    <div id="myModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <script>
+        function openModal(src) {
+            var modal = document.getElementById("myModal");
+            var modalImg = document.getElementById("img01");
+            modal.style.display = "flex";
+            modalImg.src = src;
+        }
+
+        function closeModal() {
+            var modal = document.getElementById("myModal");
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById("myModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>
